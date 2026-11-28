@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday 2026 deal finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="beacon" aria-hidden="true">◉</span>
+    <div>
+      <h1>DealBeacon</h1>
+      <p class="tagline">Black Friday 2026 — every deal checked today, verdict on the spot.</p>
+    </div>
+  </div>
+  <p class="checked-line" id="checkedLine">Checked 28 Nov 2026 · prices read at the named stores and deal sources</p>
+  <p class="stats-line" id="statsLine"></p>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="Best deals right now">
+    <h2>Lowest prices of the weekend</h2>
+    <div class="hero-grid" id="heroGrid"></div>
+  </section>
+
+  <section class="compare" id="compareSection" aria-label="Same product, different stores">
+    <h2>Same product, different store — who is really cheapest?</h2>
+    <p class="section-note">One product listed at two or more stores. The cheapest price is highlighted; a store charging more for the identical item is flagged on its card.</p>
+    <div id="compareStrip"></div>
+  </section>
+
+  <section class="finder" aria-label="Find a deal">
+    <h2>Find a deal</h2>
+    <div class="controls">
+      <label class="search-label">Search
+        <input id="searchBox" type="search" placeholder="Try “airpods”, “tv”, “lego”…">
+      </label>
+      <label>Category
+        <select id="categoryPick"><option value="">All categories</option></select>
+      </label>
+      <label>Store
+        <select id="storePick"><option value="">All stores</option></select>
+      </label>
+      <label>Discount
+        <select id="discountPick">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sortPick">
+          <option value="verdict">Best verdict first</option>
+          <option value="discount">Biggest discount %</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+    </div>
+    <div class="chip-row" id="categoryChips"></div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="grid" id="dealGrid"></div>
+    <p class="empty-note" id="emptyNote" hidden>No deals match that search. Clear a filter to see the full board.</p>
+  </section>
+
+  <section class="detail" id="detailSection" hidden aria-label="Deal detail">
+    <p><a href="#/" class="back-link">← Back to all deals</a></p>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="method" aria-label="How deals are checked">
+    <h2>How a verdict is earned</h2>
+    <ul class="legend">
+      <li><span class="badge v-newlow">NEW LOW</span> Lowest price the sources have tracked for this product.</li>
+      <li><span class="badge v-strong">STRONG</span> A big cut: 20% off or more, or $100+ saved.</li>
+      <li><span class="badge v-routine">ROUTINE</span> A real cut, but small — under 20% and under $100 saved.</li>
+      <li><span class="badge v-inflated">INFLATED</span> Still below list price, but another store sells the identical item for much less.</li>
+    </ul>
+    <p>Every card shows its sale price, its usual price, the discount (which you can check from the two prices), the store, a link to that exact product at that store, and when the price was checked. Price-history bars on a deal's detail page show the usual price, any earlier sale price the sources reported, and today's price.</p>
+    <p class="sources" id="sourcesLine"></p>
+  </section>
+</main>
+
+<footer>
+  <p>DealBeacon is an independent deal finder built for the make.fun Black Friday deal finder bounty. Store names belong to their owners; prices were read 28 Nov 2026 and can change or sell out.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
